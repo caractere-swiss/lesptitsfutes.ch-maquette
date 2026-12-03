@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <filter id="o" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#2B2230" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect x="12" y="62" width="44" height="44" rx="6" fill="#FFF6D6" filter="url(#o)"/>
+  <rect x="62" y="62" width="44" height="44" rx="6" fill="#FFD23F" filter="url(#o)"/>
+  <rect x="37" y="14" width="44" height="44" rx="6" fill="#8E3251" filter="url(#o)"/>
+  <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path transform="translate(30 72)" d="M0 6L7 0V24" stroke="#2B2230"/>
+    <path transform="translate(77 72)" d="M1 6a6 6 0 0 1 12 0c0 6-12 11-12 18H13" stroke="#2B2230"/>
+    <path d="M47 36H71M59 24V48" stroke="#FFF6D6" stroke-width="6"/>
+  </g>
+</svg>

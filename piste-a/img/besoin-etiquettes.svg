@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <filter id="o" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#2B2230" flood-opacity=".22"/>
+    </filter>
+    <path id="t" d="M-22-26L-10-40H10L22-26V40H-22Z"/>
+  </defs>
+  <g filter="url(#o)">
+    <g transform="translate(78 62) rotate(14)">
+      <use href="#t" fill="#FFD23F"/>
+      <circle cx="0" cy="-28" r="4.5" fill="#E9A7B8"/>
+      <rect x="-12" y="-6" width="24" height="5" rx="2.5" fill="#2B2230"/>
+    </g>
+  </g>
+  <g filter="url(#o)">
+    <g transform="translate(46 66) rotate(-10)">
+      <use href="#t" fill="#FFF6D6"/>
+      <circle cx="0" cy="-28" r="4.5" fill="#E9A7B8"/>
+      <rect x="-13" y="-8" width="26" height="5" rx="2.5" fill="#2B2230"/>
+      <rect x="-13" y="4" width="20" height="5" rx="2.5" fill="#B8456B"/>
+      <rect x="-13" y="16" width="24" height="5" rx="2.5" fill="#B8456B"/>
+    </g>
+  </g>
+  <path d="M41 38C36 20 58 8 84 34" fill="none" stroke="#2B2230" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

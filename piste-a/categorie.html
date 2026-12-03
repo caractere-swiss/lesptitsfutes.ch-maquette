@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tous les articles · Les P’tits Futés (préversion)</title>
+  <meta name="description" content="Préversion de maquette : la liste des articles, avec recherche et filtres par âge, thème, format et prix.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <p class="preversion"><strong>Préversion</strong> contenus et prix fictifs</p>
+
+  <header class="entete">
+    <div class="barre">
+      <div class="barre__int largeur">
+        <!-- Emplacement réservé au logo : en attendant le fichier, le nom de la boutique est écrit en texte. -->
+        <a class="enseigne" href="index.html">Les P’tits Futés</a>
+        <nav class="menu" aria-label="Navigation principale">
+          <ul>
+            <li><a href="categorie.html" aria-current="page">Articles</a></li>
+            <li class="menu__secondaire"><a href="index.html#coulisses">Livraison</a></li>
+            <li>
+              <a href="#hors-maquette" aria-label="Panier, inactif dans cette préversion">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 9h18l-2 11H5z" fill="currentColor"/><path d="M8 9l3-5M16 9l-3-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <span class="menu__texte">Panier</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <div class="lambrequin" aria-hidden="true"></div>
+
+  <main id="contenu">
+    <section class="scene scene--sous-lambrequin" aria-labelledby="titre-rayon">
+      <div class="largeur">
+
+        <div class="rayon__tete">
+          <img class="rayon__nuage" src="img/nuage-creme.svg" alt="" width="220" height="110">
+          <h1 id="titre-rayon">Tous les articles</h1>
+        </div>
+
+        <!-- Recherche et filtres : simulés, la liste reste la même -->
+        <form class="tri" action="categorie.html" method="get" aria-label="Recherche et filtres">
+          <div class="recherche" role="search">
+            <label class="vh" for="recherche-rayon">Chercher dans les articles</label>
+            <div class="recherche__ligne">
+              <input class="recherche__champ" type="search" id="recherche-rayon" name="q" placeholder="Chercher dans les articles" autocomplete="off">
+              <button class="bouton recherche__bouton" type="submit">Chercher</button>
+            </div>
+          </div>
+
+          <div class="filtres" role="group" aria-label="Filtres">
+            <details class="tiroir" name="filtres">
+              <summary>Âge</summary>
+              <div class="tiroir__fond">
+                <fieldset class="tiroir__champ">
+                  <legend class="vh">Filtrer par âge</legend>
+                  <div class="tiroir__cases">
+                    <label class="case"><input type="checkbox" name="age" value="3-5"> 3 à 5 ans</label>
+                    <label class="case"><input type="checkbox" name="age" value="5-7"> 5 à 7 ans</label>
+                    <label class="case"><input type="checkbox" name="age" value="7-10"> 7 à 10 ans</label>
+                  </div>
+                </fieldset>
+                <button class="bouton" type="submit">Afficher les articles</button>
+              </div>
+            </details>
+
+            <details class="tiroir" name="filtres">
+              <summary>Thème</summary>
+              <div class="tiroir__fond">
+                <fieldset class="tiroir__champ">
+                  <legend class="vh">Filtrer par thème</legend>
+                  <div class="tiroir__cases">
+                    <label class="case"><input type="checkbox" name="theme" value="lecture"> Lecture</label>
+                    <label class="case"><input type="checkbox" name="theme" value="mathematiques"> Mathématiques</label>
+                    <label class="case"><input type="checkbox" name="theme" value="saisons"> Saisons</label>
+                    <label class="case"><input type="checkbox" name="theme" value="papeterie"> Papeterie</label>
+                  </div>
+                </fieldset>
+                <button class="bouton" type="submit">Afficher les articles</button>
+              </div>
+            </details>
+
+            <details class="tiroir" name="filtres">
+              <summary>Format</summary>
+              <div class="tiroir__fond">
+                <fieldset class="tiroir__champ">
+                  <legend class="vh">Filtrer par format</legend>
+                  <div class="tiroir__cases">
+                    <label class="case"><input type="checkbox" name="format" value="numerique"> Numérique</label>
+                    <label class="case"><input type="checkbox" name="format" value="imprime"> Imprimé</label>
+                  </div>
+                </fieldset>
+                <button class="bouton" type="submit">Afficher les articles</button>
+              </div>
+            </details>
+
+            <details class="tiroir" name="filtres">
+              <summary>Prix</summary>
+              <div class="tiroir__fond">
+                <fieldset class="tiroir__champ">
+                  <legend class="vh">Filtrer par prix</legend>
+                  <div class="tiroir__cases">
+                    <label class="case"><input type="checkbox" name="prix" value="0-2"> Moins de 2&nbsp;CHF</label>
+                    <label class="case"><input type="checkbox" name="prix" value="2-5"> De 2 à 5&nbsp;CHF</label>
+                    <label class="case"><input type="checkbox" name="prix" value="5-plus"> Plus de 5&nbsp;CHF</label>
+                  </div>
+                </fieldset>
+                <button class="bouton" type="submit">Afficher les articles</button>
+              </div>
+            </details>
+          </div>
+        </form>
+
+        <p class="compteur" role="status"><strong>12</strong> articles dans ce rayon</p>
+
+        <ul class="articles">
+          <li class="article">
+            <div class="article__scene"><img src="img/scene-cartes-lecture.svg" alt="" width="240" height="180"></div>
+            <h2 class="article__titre"><a href="produit.html">Cartes de lecture niveau 1</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span><span class="prix__des">dès</span> 1,50&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>5 à 7 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article">
+            <div class="article__scene"><img src="img/scene-jeu-additions.svg" alt="" width="240" height="180"></div>
+            <h2 class="article__titre"><a href="produit.html">Jeu d’additions à imprimer</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span>2,50&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>5 à 7 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-alphabet-etiquettes.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Alphabet en étiquettes</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span><span class="prix__des">dès</span> 1,00&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>3 à 5 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-pack-automne.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Pack d’automne</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span><span class="prix__des">dès</span> 7,50&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>5 à 7 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-cartes-affirmations.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Cartes d’affirmations</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span><span class="prix__des">dès</span> 3,00&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>7 à 10 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-enveloppe-fleurie.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Enveloppe fleurie avec citation</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span>0,50&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>7 à 10 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-loto-syllabes.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Loto des syllabes</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span>2,00&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>5 à 7 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-tables-multiplication.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Tables de multiplication en cartes</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span><span class="prix__des">dès</span> 3,50&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>7 à 10 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-pack-hiver.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Pack d’hiver</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span><span class="prix__des">dès</span> 7,50&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>3 à 5 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-etiquettes-cartable.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Étiquettes de cartable</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span>1,50&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>5 à 7 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-domino-nombres.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Domino des nombres</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span>2,00&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>3 à 5 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-marque-pages.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h2 class="article__titre"><a href="produit.html">Marque-pages à colorier</a></h2>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span>1,00&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>5 à 7 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+            </ul>
+          </li>
+        </ul>
+
+        <p class="simulation">Dans cette préversion, la recherche et les filtres sont simulés&nbsp;: la liste reste la même, quel que soit le choix.</p>
+      </div>
+      <div class="decoupe decoupe--dents" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="largeur">
+      <div class="pied__int">
+        <div>
+          <p class="pied__enseigne">Les P’tits Futés</p>
+          <p>Petits articles éducatifs et ludiques, imaginés en Valais.</p>
+        </div>
+        <nav aria-label="Pied de page">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="categorie.html">Tous les articles</a></li>
+            <li><a href="index.html#coulisses">Livraison</a></li>
+            <li><a href="#hors-maquette">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="hors-maquette" id="hors-maquette">
+          <h2>Hors maquette</h2>
+          <p>Cette préversion montre trois pages. Le panier, le paiement, le compte client, l’envoi du fichier numérique et le formulaire de contact ne sont pas actifs. La recherche et les filtres renvoient toujours la même liste. Articles, prix, délais et port sont des exemples.</p>
+        </div>
+      </div>
+      <p class="pied__fin">Préversion de maquette, piste A. Aucune donnée n’est enregistrée.</p>
+    </div>
+  </footer>
+</body>
+</html>

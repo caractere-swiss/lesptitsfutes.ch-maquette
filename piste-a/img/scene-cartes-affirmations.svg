@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180">
+  <defs>
+    <filter id="o" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#2B2230" flood-opacity=".22"/>
+    </filter>
+    <path id="c" d="M0 6C0-2 10-2 10 4C10-2 20-2 20 6C20 14 10 18 10 22C10 18 0 14 0 6Z"/>
+  </defs>
+  <rect width="240" height="180" fill="#EBC0C8"/>
+  <path fill="#FFF6D6" d="M0 180V146C50 134 100 150 150 144S215 132 240 138V180Z"/>
+  <g filter="url(#o)">
+    <use href="#c" transform="translate(196 22) scale(.9)" fill="#8E3251"/>
+    <polygon transform="translate(10 12) scale(.5)" fill="#FFF6D6" points="30,6 35.9,21.9 52.8,22.6 39.5,33.1 44.1,49.4 30,40 15.9,49.4 20.5,33.1 7.2,22.6 24.1,21.9"/>
+  </g>
+  <g filter="url(#o)">
+    <g transform="translate(92 88) rotate(-10)">
+      <rect x="-34" y="-44" width="68" height="88" rx="6" fill="#FFD23F"/>
+      <polygon transform="translate(-24 -38) scale(.8)" fill="#FFF6D6" points="30,6 35.9,21.9 52.8,22.6 39.5,33.1 44.1,49.4 30,40 15.9,49.4 20.5,33.1 7.2,22.6 24.1,21.9"/>
+      <rect x="-18" y="18" width="36" height="6" rx="3" fill="#2B2230"/>
+    </g>
+  </g>
+  <g filter="url(#o)">
+    <g transform="translate(148 90) rotate(7)">
+      <rect x="-34" y="-44" width="68" height="88" rx="6" fill="#FFF6D6"/>
+      <use href="#c" transform="translate(-16 -32) scale(1.6)" fill="#B8456B"/>
+      <rect x="-20" y="14" width="40" height="6" rx="3" fill="#E9A7B8"/>
+      <rect x="-12" y="26" width="24" height="6" rx="3" fill="#E9A7B8"/>
+    </g>
+  </g>
+</svg>

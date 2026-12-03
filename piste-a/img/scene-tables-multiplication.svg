@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180">
+  <defs>
+    <filter id="o" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#2B2230" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect width="240" height="180" fill="#EBC0C8"/>
+  <path fill="#FFF6D6" d="M0 180V150C60 138 130 156 180 146S225 140 240 142V180Z"/>
+  <g filter="url(#o)">
+    <polygon transform="translate(186 12) scale(.6)" fill="#FFF6D6" points="30,6 35.9,21.9 52.8,22.6 39.5,33.1 44.1,49.4 30,40 15.9,49.4 20.5,33.1 7.2,22.6 24.1,21.9"/>
+  </g>
+  <g filter="url(#o)">
+    <g transform="translate(164 104) rotate(8)">
+      <rect x="-36" y="-28" width="72" height="56" rx="6" fill="#FFF6D6"/>
+      <g fill="none" stroke="#B8456B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path transform="translate(-17 -12)" d="M0 5L6 0V24"/>
+        <path transform="translate(-1 -12)" d="M1 6a6 6 0 0 1 12 0c0 6-12 11-12 18H13"/>
+      </g>
+    </g>
+  </g>
+  <g filter="url(#o)">
+    <g transform="translate(96 78) rotate(-6)">
+      <rect x="-54" y="-36" width="108" height="72" rx="6" fill="#FFD23F"/>
+      <g fill="none" stroke="#2B2230" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path transform="translate(-40 -12)" d="M1 1H13L6 10a7 7 0 1 1-6 10"/>
+        <path transform="translate(-8 -7)" d="M0 0L14 14M14 0L0 14"/>
+        <path transform="translate(22 -12)" d="M10 24V0L0 16H14"/>
+      </g>
+    </g>
+  </g>
+</svg>

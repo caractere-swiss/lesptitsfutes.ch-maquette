@@ -1,0 +1,1601 @@
+/* ==========================================================================
+   Les P'tits Futés · piste B · « l'étagère de mercerie »
+   Maquette statique, préversion. Un seul fichier CSS, à variables.
+   Sommaire : 1 polices · 2 variables · 3 base · 4 outils · 5 bandeau et en-tête
+   6 recherche · 7 boutons et étiquettes · 8 rayons · 9 casiers · 10 étagère et
+   tiroirs · 11 grand tiroir · 12 livraison et à propos · 13 pied de page
+   14 catalogue · 15 fiche produit · 16 mouvement
+   ========================================================================== */
+
+/* 1. Polices --------------------------------------------------------------
+   Titres : Fraunces. Texte : Public Sans.
+   Fichier .woff2 à ajouter localement, licence à vérifier.
+   Aucun fichier de police n'est livré avec la maquette : les piles de repli
+   ci-dessous s'appliquent tant que les fichiers ne sont pas posés dans
+   polices/. Retirer alors les marques de commentaire du bloc suivant. Fichiers posés le 02.12 (licence OFL : voir polices/LICENCES.md). */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("polices/fraunces-variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("polices/public-sans-variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 2. Variables ------------------------------------------------------------ */
+:root {
+  /* Couleurs retenues */
+  --couleur-fond: #F7E3E5;          /* dominante, vieux rose pâle */
+  --couleur-surface: #FFFDFB;       /* tiroirs, champs, étiquettes */
+  --couleur-texte: #2F3E3A;         /* texte et contours des boutons */
+  --couleur-action: #FFD23F;        /* gestes : boutons, boutons de tiroir */
+  --couleur-accent: #8F3F54;        /* liens, surtitres, bords de champ, focus */
+  /* Teintes dérivées, déclarées au plan de piste */
+  --couleur-planche: #EBC0C8;       /* vieux rose de la cliente : planches */
+  --couleur-filet: #D49AA6;         /* filets décoratifs, sans information */
+  --couleur-action-survol: #F2C01F; /* survol des boutons jaunes */
+  --couleur-texte-doux: #4A5955;    /* exemples de saisie, mentions */
+
+  /* Polices */
+  --police-titres: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --police-texte: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Tailles (jamais sous 1rem, soit 16 px) */
+  --taille-corps: 1rem;
+  --taille-tiroir: 1.0625rem;
+  --taille-moyen: 1.125rem;
+  --taille-titre-2: clamp(1.5rem, 1.2rem + 1.3vw, 2rem);
+  --taille-titre-1: clamp(1.875rem, 1.35rem + 2.3vw, 3rem);
+
+  /* Espacements, base 16 px */
+  --e-1: 0.25rem;  /* 4 */
+  --e-2: 0.5rem;   /* 8 */
+  --e-3: 0.75rem;  /* 12 */
+  --e-4: 1rem;     /* 16, base */
+  --e-5: 1.5rem;   /* 24 */
+  --e-6: 2rem;     /* 32 */
+  --e-7: 3rem;     /* 48 */
+  --e-8: 4rem;     /* 64 */
+  --e-9: 6rem;     /* 96 */
+
+  /* Formes */
+  --rayon: 12px;
+  --rayon-case: 8px;
+  --rayon-etiquette: 4px;           /* étiquette de papier, voulue plus carrée */
+  --filet: 1.5px;
+  --cible: 44px;                    /* cible tactile minimale */
+
+  /* Grille */
+  --marge: var(--e-4);
+  --gouttiere: var(--e-4);
+  --largeur-utile: 75rem;           /* 1200 px */
+  --planche: 8px;                   /* épaisseur d'une planche d'étagère */
+}
+
+@media (min-width: 48em) {
+  :root {
+    --taille-corps: 1.0625rem;
+    --marge: var(--e-6);
+  }
+}
+
+/* 3. Base ----------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-size: var(--taille-corps);
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+}
+
+h1 { font-size: var(--taille-titre-1); }
+h2 { font-size: var(--taille-titre-2); }
+h3 { font-size: var(--taille-moyen); line-height: 1.25; }
+
+p { margin: 0; }
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--couleur-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+a:hover { text-decoration-thickness: 2.5px; }
+
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend { padding: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 3px;
+}
+
+/* Sur fond foncé, le focus passe au jaune (4,84 contre l'accent). */
+.preversion :focus-visible,
+.pied :focus-visible {
+  outline-color: var(--couleur-action);
+}
+
+/* 4. Outils --------------------------------------------------------------- */
+.largeur {
+  width: 100%;
+  max-width: calc(var(--largeur-utile) + 2 * var(--marge));
+  margin-inline: auto;
+  padding-inline: var(--marge);
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.reserve {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icone {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.saut {
+  position: absolute;
+  top: -100px;
+  left: var(--e-4);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  padding: var(--e-2) var(--e-4);
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-texte);
+  border-radius: var(--rayon);
+  color: var(--couleur-texte);
+  font-weight: 700;
+}
+
+.saut:focus { top: var(--e-2); }
+
+/* 5. Bandeau de préversion et en-tête ------------------------------------- */
+.preversion {
+  background: var(--couleur-accent);
+  color: var(--couleur-surface);
+  text-align: center;
+  font-weight: 700;
+  padding: 6px var(--marge);
+}
+
+.entete {
+  background: var(--couleur-surface);
+  border-bottom: 2px solid var(--couleur-planche);
+}
+
+.entete__rang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  padding-block: var(--e-2);
+}
+
+/* Plaque du nom : emplacement réservé au logo (non fourni). */
+.marque {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  max-width: 100%;
+  margin-right: auto;
+  padding: var(--e-1) 10px;
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-accent);
+  border-radius: var(--rayon-etiquette);
+  color: var(--couleur-texte);
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-size: var(--taille-tiroir);
+  line-height: 1.1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.marque:hover { border-color: var(--couleur-texte); }
+
+.menu__liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--e-1);
+}
+
+/* Sur téléphone, seul « Catalogue » reste dans l'en-tête ;
+   les autres liens sont repris dans le pied de page. */
+.menu__liste > li:not(:first-child) { display: none; }
+
+.menu__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  padding-inline: var(--e-2);
+  color: var(--couleur-texte);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--rayon-etiquette);
+}
+
+.menu__lien:hover,
+.menu__lien[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--couleur-accent);
+}
+
+.panier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--cible);
+  min-height: var(--cible);
+  padding: 0 var(--e-2);
+  background: transparent;
+  border: var(--filet) solid var(--couleur-accent);
+  border-radius: var(--rayon);
+  color: var(--couleur-texte);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.panier:hover { background: var(--couleur-fond); }
+
+.panier__nombre {
+  min-width: 1.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.entete__recherche { padding-bottom: var(--e-3); }
+
+@media (max-width: 63.99em) {
+  /* Le mot « Panier » reste lu, mais n'est plus affiché. */
+  .panier__mot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 48em) {
+  .entete__rang {
+    gap: var(--e-4);
+    padding-block: var(--e-3);
+  }
+
+  .marque {
+    padding: var(--e-1) var(--e-3);
+    font-size: 1.25rem;
+  }
+
+  .menu__liste > li:not(:first-child) { display: block; }
+}
+
+@media (min-width: 64em) {
+  .marque {
+    padding: var(--e-2) var(--e-4);
+    font-size: 1.375rem;
+  }
+
+  .menu__liste { gap: 0 var(--e-3); }
+
+  .panier { padding-inline: var(--e-3); }
+}
+
+/* 6. Recherche ------------------------------------------------------------ */
+.recherche__libelle {
+  display: block;
+  margin-bottom: var(--e-2);
+  font-weight: 700;
+}
+
+.recherche__rang {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--e-2);
+}
+
+.recherche__champ {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 var(--e-4);
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-accent);
+  border-radius: var(--rayon);
+  color: var(--couleur-texte);
+}
+
+.recherche__champ::placeholder {
+  color: var(--couleur-texte-doux);
+  opacity: 1;
+}
+
+.recherche__champ::-webkit-search-decoration { -webkit-appearance: none; }
+
+.recherche__bouton {
+  min-width: 52px;
+  min-height: 52px;
+  padding-inline: var(--e-3);
+}
+
+.recherche__aide {
+  margin-top: var(--e-2);
+  color: var(--couleur-texte-doux);
+}
+
+@media (max-width: 29.99em) {
+  /* Bouton réduit à la loupe : le mot reste lu. */
+  .recherche__mot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 30em) {
+  .recherche__bouton { padding-inline: var(--e-5); }
+}
+
+/* Variante compacte (fiche produit) */
+.recherche--compacte { max-width: 35rem; }
+
+/* Variante moyenne (catalogue) */
+.recherche--moyenne { max-width: 45rem; }
+
+/* Grande recherche : bloc d'ouverture de l'accueil */
+.ouverture { padding-block: var(--e-5) var(--e-6); }
+
+.ouverture__grille {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.ouverture__texte { max-width: 42rem; }
+
+.ouverture__titre { margin: var(--e-1) 0 var(--e-4); }
+
+.ouverture__dessin { display: none; }
+
+.recherche--grande .recherche__libelle { font-size: var(--taille-moyen); }
+
+.recherche--grande .recherche__champ,
+.recherche--grande .recherche__bouton {
+  min-height: 60px;
+}
+
+.recherche--grande .recherche__bouton { min-width: 60px; }
+
+.recherche--grande .recherche__champ { font-size: var(--taille-moyen); }
+
+.idees {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-2);
+  margin-top: var(--e-4);
+}
+
+.idees__titre {
+  flex-basis: 100%;
+  font-weight: 700;
+}
+
+.idees__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+@media (min-width: 48em) {
+  .ouverture { padding-block: var(--e-7) var(--e-8); }
+
+  .ouverture__titre { margin-bottom: var(--e-5); }
+
+  .recherche--grande .recherche__champ,
+  .recherche--grande .recherche__bouton {
+    min-height: 68px;
+  }
+
+  .recherche--grande .recherche__champ {
+    padding-inline: var(--e-5);
+    font-size: 1.25rem;
+  }
+
+  .recherche--grande .recherche__bouton { font-size: var(--taille-moyen); }
+
+  .idees__titre { flex-basis: auto; }
+}
+
+@media (min-width: 64em) {
+  .ouverture__grille {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: center;
+    gap: var(--e-8);
+  }
+
+  .ouverture__dessin { display: block; }
+}
+
+/* Dessin d'ambiance : le meuble de mercerie (illustration de niveau 1) */
+.meuble {
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--couleur-texte);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.p-surface { fill: var(--couleur-surface); }
+.p-fond { fill: var(--couleur-fond); }
+.p-planche { fill: var(--couleur-planche); }
+.p-accent { fill: var(--couleur-accent); }
+.p-action { fill: var(--couleur-action); }
+.sans-trait { stroke: none; }
+.trait-clair { stroke: var(--couleur-planche); }
+
+.lettre {
+  fill: var(--couleur-texte);
+  stroke: none;
+  font-family: var(--police-titres);
+  font-weight: 600;
+}
+
+/* 7. Boutons et étiquettes ------------------------------------------------ */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: 48px;
+  padding: 10px var(--e-5);
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-texte);
+  border-radius: var(--rayon);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Le jaune n'est jamais posé nu : contour texte de 2 px. */
+.bouton--action { background: var(--couleur-action); }
+.bouton--action:hover { background: var(--couleur-action-survol); }
+
+.bouton--secondaire {
+  border-color: var(--couleur-accent);
+  color: var(--couleur-accent);
+}
+
+.bouton--secondaire:hover {
+  border-color: var(--couleur-texte);
+  color: var(--couleur-texte);
+}
+
+.bouton--large {
+  width: 100%;
+  min-height: 56px;
+  font-size: var(--taille-moyen);
+}
+
+/* Étiquette de papier, avec son œillet */
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 36px;
+  padding: var(--e-1) var(--e-3) var(--e-1) 10px;
+  background: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-texte);
+  border-radius: var(--rayon-etiquette);
+  color: var(--couleur-texte);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.etiquette::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: var(--filet) solid currentColor;
+  border-radius: 50%;
+}
+
+.etiquette--lien {
+  min-height: var(--cible);
+  border-color: var(--couleur-accent);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.etiquette--lien:hover {
+  border-color: var(--couleur-texte);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+/* Porte-étiquette : cadre fin et deux petites vis */
+.porte-etiquette {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  padding: 6px 18px;
+  background: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-texte);
+  border-radius: var(--rayon-etiquette);
+  line-height: 1.3;
+}
+
+.porte-etiquette::before,
+.porte-etiquette::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin-top: -2px;
+  background: var(--couleur-texte);
+  border-radius: 50%;
+}
+
+.porte-etiquette::before { left: 6px; }
+.porte-etiquette::after { right: 6px; }
+
+.prix {
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-size: var(--taille-tiroir);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Bouton de tiroir : le petit rond jaune, toujours cerclé */
+.bouton-tiroir {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--couleur-action);
+  border: 2px solid var(--couleur-texte);
+  border-radius: 50%;
+}
+
+/* 8. Rayons (sections) ---------------------------------------------------- */
+.rayon { padding-block: var(--e-7); }
+
+.rayon__tete {
+  display: grid;
+  gap: var(--e-2);
+  max-width: 45rem;
+  margin-bottom: var(--e-5);
+}
+
+.surtitre {
+  color: var(--couleur-accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rayon__suite { margin-top: var(--e-6); }
+
+@media (min-width: 48em) {
+  .rayon { padding-block: var(--e-8); }
+  .rayon__tete { margin-bottom: var(--e-6); }
+}
+
+@media (min-width: 64em) {
+  .rayon { padding-block: 5rem; }
+}
+
+/* 9. Casiers des catégories ----------------------------------------------- */
+.casiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gouttiere);
+}
+
+.casiers > li {
+  display: flex;
+  min-width: 0;
+}
+
+.casier {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  background: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-filet);
+  border-radius: var(--rayon);
+  color: var(--couleur-texte);
+  text-decoration: none;
+}
+
+.casier:hover { border-color: var(--couleur-accent); }
+
+.casier__niche {
+  display: grid;
+  place-items: center;
+  height: 84px;
+  background: var(--couleur-fond);
+  border-radius: var(--rayon-case);
+  box-shadow: inset 0 3px 0 var(--couleur-planche);
+  color: var(--couleur-accent);
+}
+
+.casier__niche .icone {
+  width: 40px;
+  height: 40px;
+}
+
+.casier__etiquette {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 6px 4px;
+  border: var(--filet) solid var(--couleur-texte);
+  border-radius: var(--rayon-etiquette);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.casier__nom {
+  max-width: 100%;
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+@media (min-width: 48em) {
+  .casiers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .casier__niche { height: 104px; }
+}
+
+@media (min-width: 64em) {
+  .casier {
+    gap: var(--e-3);
+    padding: var(--e-3);
+  }
+
+  .casier__niche { height: 136px; }
+
+  .casier__niche .icone {
+    width: 52px;
+    height: 52px;
+  }
+
+  .casier__etiquette { padding: var(--e-2) var(--e-4); }
+
+  .casier__nom { font-size: 1.25rem; }
+}
+
+/* 10. Étagère et tiroirs d'articles (signature) --------------------------- */
+.etagere {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gouttiere);
+  row-gap: calc(var(--e-5) + var(--planche) + 2px);
+  padding-bottom: calc(var(--planche) + 2px);
+}
+
+.etagere > li {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+/* La planche : un tronçon sous chaque tiroir, les tronçons se rejoignent
+   dans la gouttière et forment une planche continue par rangée. */
+.etagere > li::after {
+  content: "";
+  position: absolute;
+  right: -9px;
+  bottom: calc(-1 * (var(--planche) + 2px));
+  left: -9px;
+  height: calc(var(--planche) + 2px);
+  background: var(--couleur-planche);
+  border-bottom: 2px solid var(--couleur-filet);
+}
+
+.tiroir {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  background: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-filet);
+  border-radius: var(--rayon);
+}
+
+.tiroir:hover { border-color: var(--couleur-accent); }
+
+.tiroir__case {
+  display: grid;
+  place-items: center;
+  height: 84px;
+  background: var(--couleur-fond);
+  border-radius: var(--rayon-case);
+  box-shadow: inset 0 3px 0 var(--couleur-planche);
+  color: var(--couleur-accent);
+}
+
+.tiroir__case .icone {
+  width: 40px;
+  height: 40px;
+}
+
+.tiroir__titre {
+  margin: var(--e-3) var(--e-1) var(--e-2);
+  font-size: var(--taille-tiroir);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.tiroir__titre a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Toute la façade du tiroir est cliquable. */
+.tiroir__titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rayon);
+}
+
+.tiroir__titre a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+.tiroir__titre a:focus-visible { outline: none; }
+
+.tiroir__titre a:focus-visible::after {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 3px;
+}
+
+.tiroir__infos {
+  display: grid;
+  gap: var(--e-1);
+  margin: 0 var(--e-1) var(--e-3);
+  line-height: 1.3;
+}
+
+.tiroir__age {
+  justify-self: start;
+  padding: 2px var(--e-2);
+  background: var(--couleur-fond);
+  border-radius: var(--rayon-etiquette);
+  font-weight: 700;
+}
+
+.tiroir__etiquette {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 40px;
+  margin-top: auto;
+  padding: var(--e-1) 6px;
+  background: var(--couleur-fond);
+  border: var(--filet) solid var(--couleur-texte);
+  border-radius: var(--rayon-etiquette);
+  line-height: 1.3;
+}
+
+.tiroir__prix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 5px;
+  min-width: 0;
+}
+
+@media (min-width: 48em) {
+  .etagere { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64em) {
+  .etagere { row-gap: calc(var(--e-6) + var(--planche) + 2px); }
+
+  .tiroir { padding: var(--e-3); }
+
+  .tiroir__case { height: 136px; }
+
+  .tiroir__case .icone {
+    width: 52px;
+    height: 52px;
+  }
+
+  .tiroir__titre {
+    margin-top: var(--e-4);
+    font-size: 1.25rem;
+  }
+
+  .tiroir__etiquette { padding: 6px var(--e-3); }
+
+  .prix { font-size: 1.25rem; }
+
+  .bouton-tiroir {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* 11. Grand tiroir des packs de saison ------------------------------------ */
+.grand-tiroir__contenu {
+  margin-inline: var(--e-2);
+  padding: var(--e-3);
+  background: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-filet);
+  border-bottom: 0;
+  border-radius: var(--rayon) var(--rayon) 0 0;
+}
+
+.packs {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.packs > li {
+  display: flex;
+  min-width: 0;
+}
+
+.pack {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--e-3);
+  align-items: start;
+  width: 100%;
+  padding: var(--e-2);
+  border: var(--filet) solid var(--couleur-filet);
+  border-radius: var(--rayon);
+}
+
+.pack:hover { border-color: var(--couleur-accent); }
+
+.pack__case {
+  display: grid;
+  place-items: center;
+  height: 72px;
+  background: var(--couleur-fond);
+  border-radius: var(--rayon-case);
+  box-shadow: inset 0 3px 0 var(--couleur-planche);
+  color: var(--couleur-accent);
+}
+
+.pack__case .icone {
+  width: 36px;
+  height: 36px;
+}
+
+.pack__corps {
+  display: grid;
+  gap: var(--e-2);
+  justify-items: start;
+  min-width: 0;
+}
+
+.pack__titre a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pack__titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--rayon);
+}
+
+.pack__titre a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+}
+
+.pack__titre a:focus-visible { outline: none; }
+
+.pack__titre a:focus-visible::after {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 3px;
+}
+
+.pack__infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-1) var(--e-3);
+  line-height: 1.3;
+}
+
+/* Façade du grand tiroir : planche vieux rose, étiquette et deux boutons */
+.grand-tiroir__facade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3) var(--e-4);
+  padding: var(--e-4);
+  background: var(--couleur-planche);
+  border-bottom: 2px solid var(--couleur-filet);
+  border-radius: var(--rayon);
+}
+
+.grand-tiroir__facade .bouton-tiroir {
+  width: 20px;
+  height: 20px;
+}
+
+.grand-tiroir__lien {
+  order: 1;
+  flex-basis: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (min-width: 48em) {
+  .grand-tiroir__contenu {
+    margin-inline: var(--e-5);
+    padding: var(--e-5);
+  }
+
+  .packs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gouttiere);
+  }
+
+  .pack {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: var(--e-4);
+    padding: var(--e-3);
+  }
+
+  .pack__case { height: 104px; }
+
+  .grand-tiroir__facade {
+    justify-content: space-between;
+    padding: var(--e-4) var(--e-6);
+  }
+
+  .grand-tiroir__lien {
+    flex-basis: auto;
+    order: 0;
+  }
+}
+
+/* 12. Livraison et à propos ----------------------------------------------- */
+.duo {
+  display: grid;
+  gap: var(--e-7);
+}
+
+.livraison {
+  padding: var(--e-4);
+  background: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-filet);
+  border-radius: var(--rayon);
+}
+
+.livraison__liste {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-5);
+}
+
+.livraison__ligne {
+  display: grid;
+  grid-template-columns: var(--cible) minmax(0, 1fr);
+  gap: var(--e-3);
+  align-items: start;
+}
+
+.livraison__picto {
+  display: grid;
+  place-items: center;
+  width: var(--cible);
+  height: var(--cible);
+  background: var(--couleur-fond);
+  border-radius: var(--rayon-case);
+  color: var(--couleur-accent);
+}
+
+.livraison__ligne strong { display: block; }
+
+.mention {
+  margin-top: var(--e-4);
+  color: var(--couleur-texte-doux);
+}
+
+.a-propos {
+  display: grid;
+  gap: var(--e-4);
+  align-content: start;
+  max-width: 34rem;
+}
+
+@media (min-width: 48em) {
+  .livraison { padding: var(--e-6); }
+
+  .duo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--e-7);
+    align-items: start;
+  }
+}
+
+/* 13. Pied de page -------------------------------------------------------- */
+.pied {
+  margin-top: var(--e-7);
+  padding-block: var(--e-7) var(--e-6);
+  background: var(--couleur-accent);
+  color: var(--couleur-surface);
+}
+
+.pied__grille {
+  display: grid;
+  gap: var(--e-6);
+}
+
+.pied__marque {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  padding: var(--e-1) var(--e-3);
+  background: var(--couleur-surface);
+  border-radius: var(--rayon-etiquette);
+  color: var(--couleur-texte);
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.pied__texte {
+  max-width: 26rem;
+  margin-top: var(--e-3);
+}
+
+.pied__titre {
+  margin-bottom: var(--e-1);
+  font-family: var(--police-texte);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pied__lien {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  color: var(--couleur-surface);
+}
+
+.pied__bas {
+  margin-top: var(--e-6);
+  padding-top: var(--e-4);
+  border-top: var(--filet) solid var(--couleur-filet);
+}
+
+@media (min-width: 48em) {
+  .pied__grille { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* 14. Catalogue (page catégorie) ------------------------------------------ */
+.page-tete { padding-block: var(--e-5) var(--e-4); }
+
+.page-tete h1 { margin-top: var(--e-1); }
+
+.page-outils {
+  display: grid;
+  gap: var(--e-4);
+}
+
+.filtres__rang {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-2) var(--gouttiere);
+  align-items: start;
+}
+
+/* Un filtre est un petit tiroir étiqueté, replié par défaut. */
+.filtre {
+  min-width: 0;
+  background: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-accent);
+  border-radius: var(--rayon);
+}
+
+.filtre[open] { grid-column: 1 / -1; }
+
+.filtre__nom {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--rayon);
+}
+
+.filtre__nom::-webkit-details-marker { display: none; }
+
+/* La mise en ligne se fait sur un enfant du summary, pas sur lui
+   (anciennes versions de Safari). */
+.filtre__facade {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 48px;
+  padding: 0 var(--e-3);
+  font-weight: 700;
+}
+
+.filtre__facade .icone {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+}
+
+.filtre[open] > .filtre__nom .icone { transform: rotate(180deg); }
+
+.filtre__choix {
+  display: grid;
+  gap: 0;
+  padding: 0 var(--e-3) var(--e-3);
+  border-top: var(--filet) solid var(--couleur-planche);
+}
+
+.coche {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: var(--cible);
+  cursor: pointer;
+}
+
+.coche input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--couleur-accent);
+}
+
+.coche > span:first-of-type {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.coche__nombre {
+  margin-left: auto;
+  color: var(--couleur-texte-doux);
+  font-variant-numeric: tabular-nums;
+}
+
+.filtre__choix .bouton { margin-top: var(--e-2); }
+
+.compteur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--e-1) var(--e-3);
+  padding-block: var(--e-4);
+}
+
+.compteur strong {
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.compteur__note { color: var(--couleur-texte-doux); }
+
+.resultats { padding-bottom: var(--e-7); }
+
+@media (min-width: 48em) {
+  .page-tete { padding-block: var(--e-7) var(--e-5); }
+
+  .compteur { padding-block: var(--e-5); }
+}
+
+@media (min-width: 64em) {
+  /* Dès 1024 px, les quatre tiroirs de filtres s'alignent sur les quatre
+     colonnes de l'étagère. Avant, ils vont par deux. */
+  .filtres__rang { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .filtre[open] { grid-column: auto; }
+}
+
+/* 15. Fiche produit ------------------------------------------------------- */
+.fil { padding-top: var(--e-2); }
+
+.fil__liste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--e-2);
+}
+
+.fil__liste > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: var(--cible);
+}
+
+.fil__liste > li + li::before {
+  content: "/";
+  color: var(--couleur-texte-doux);
+}
+
+.fil__lien {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--cible);
+  min-height: var(--cible);
+}
+
+.fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "tete"
+    "visuel"
+    "achat"
+    "detail";
+  gap: var(--e-5);
+  padding-block: var(--e-2) var(--e-6);
+}
+
+.fiche__tete {
+  grid-area: tete;
+  display: grid;
+  gap: var(--e-3);
+  justify-items: start;
+}
+
+.fiche__prix { padding-block: var(--e-2); }
+
+.fiche__prix .prix { font-size: 1.5rem; }
+
+.fiche__visuel {
+  grid-area: visuel;
+  padding: var(--e-2);
+  background: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-filet);
+  border-radius: var(--rayon);
+}
+
+.fiche__case {
+  display: grid;
+  place-items: center;
+  padding: var(--e-4);
+  background: var(--couleur-fond);
+  border-radius: var(--rayon-case);
+  box-shadow: inset 0 3px 0 var(--couleur-planche);
+}
+
+.fiche__case .meuble { max-width: 22rem; }
+
+.achat {
+  grid-area: achat;
+  display: grid;
+  gap: var(--e-4);
+}
+
+.formats__titre {
+  margin-bottom: var(--e-3);
+  font-family: var(--police-titres);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.formats__grille {
+  position: relative;
+  display: grid;
+  gap: var(--e-3);
+}
+
+/* Le bouton radio natif reste dans l'ordre de tabulation, mais c'est la
+   carte (son libellé) qui se voit et se touche. */
+.format__radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+
+.format__carte {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--e-1) var(--e-3);
+  align-content: start;
+  min-height: var(--cible);
+  padding: var(--e-3) var(--e-4);
+  background: var(--couleur-surface);
+  border: var(--filet) solid var(--couleur-accent);
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+.format__pastille {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--couleur-surface);
+  border: 2px solid var(--couleur-texte);
+  border-radius: 50%;
+}
+
+.format__pastille::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--couleur-accent);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.format__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--e-3);
+}
+
+.format__nom { font-weight: 700; }
+
+.format__texte,
+.format__delai { grid-column: 2; }
+
+.format__delai { font-weight: 700; }
+
+/* État choisi : pastille pleine et bord épaissi (pas la couleur seule). */
+.format__radio:checked + .format__carte {
+  box-shadow: inset 0 0 0 2px var(--couleur-accent);
+}
+
+.format__radio:checked + .format__carte .format__pastille::after { opacity: 1; }
+
+.format__radio:focus-visible + .format__carte {
+  outline: 3px solid var(--couleur-accent);
+  outline-offset: 3px;
+}
+
+.recap {
+  display: none;
+  padding: var(--e-3) var(--e-4);
+  border-left: 4px solid var(--couleur-accent);
+  background: var(--couleur-surface);
+  border-radius: 0 var(--rayon-case) var(--rayon-case) 0;
+}
+
+#format-numerique:checked ~ .recap--numerique,
+#format-imprime:checked ~ .recap--imprime {
+  display: block;
+}
+
+.port {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.port__ligne {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--e-3);
+  align-items: start;
+}
+
+.port__ligne .icone { color: var(--couleur-accent); }
+
+.fiche__detail {
+  grid-area: detail;
+  display: grid;
+  gap: var(--e-3);
+  align-content: start;
+}
+
+.fiche__detail h2 { font-size: 1.5rem; }
+
+.contenu-tiroir {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.contenu-tiroir > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: var(--e-3);
+  align-items: start;
+}
+
+.contenu-tiroir .icone { color: var(--couleur-accent); }
+
+@media (min-width: 30em) {
+  .formats__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .recap { grid-column: 1 / -1; }
+}
+
+@media (min-width: 48em) {
+  .fiche {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "visuel tete"
+      "visuel achat"
+      "visuel detail";
+    gap: var(--e-5) var(--e-6);
+    padding-block: var(--e-4) var(--e-8);
+  }
+
+  .fiche__visuel { align-self: start; }
+
+  .fiche__case { padding: var(--e-6) var(--e-4); }
+}
+
+@media (min-width: 64em) {
+  .fiche { column-gap: var(--e-8); }
+}
+
+/* 16. Mouvement (niveau 1) ------------------------------------------------
+   Tout déplacement et toute transition vivent dans ce bloc : sans préférence
+   exprimée seulement. Avec « mouvement réduit », rien ne bouge. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .bouton,
+  .marque,
+  .panier,
+  .casier,
+  .tiroir,
+  .pack,
+  .etiquette--lien,
+  .format__carte {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .format__pastille::after,
+  .filtre__nom .icone {
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  /* Le survol est lu sur la case de grille, immobile, pour que la façade
+     levée ne tremble pas sous le pointeur. */
+  .etagere > li:hover .tiroir,
+  .casiers > li:hover .casier {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* texte d'ouverture, ajouté à l'alignement des contenus (02.12) */
+.ouverture__intro { margin: 0 0 var(--e-4); }

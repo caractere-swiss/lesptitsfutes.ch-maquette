@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 600" preserveAspectRatio="none">
+  <!-- Rideau de papier, retenu par une embrasse. Étiré à la hauteur de la scène. -->
+  <path fill="#2B2230" fill-opacity=".22" d="M0 0H126C124 140 96 262 44 338C63 426 74 520 80 600H0Z"/>
+  <path fill="#B8456B" d="M0 0H120C118 140 90 258 36 330C56 420 66 520 72 600H0Z"/>
+  <path fill="#8E3251" d="M70 0H86C82 130 62 250 30 322L24 316C50 250 66 130 70 0Z"/>
+  <path fill="#8E3251" d="M30 0H42C40 120 30 240 14 318L8 314C22 240 30 120 30 0Z"/>
+  <path fill="#8E3251" d="M30 344C44 430 50 520 52 600H42C40 520 34 432 22 348Z"/>
+  <path fill="#8E3251" d="M10 350C16 430 18 520 18 600H10C10 520 8 430 4 350Z"/>
+  <path fill="#FFF6D6" d="M0 312L42 320L40 344L0 338Z"/>
+</svg>

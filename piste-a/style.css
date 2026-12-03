@@ -1,0 +1,1288 @@
+/* ==========================================================================
+   Les P'tits Futés · piste A · le petit théâtre de papier
+   Maquette statique (préversion). Une seule feuille, variables en tête.
+   Sommaire : 1 variables · 2 base · 3 utilitaires · 4 préversion et en-tête
+   5 lambrequin et découpes · 6 rideau d'ouverture · 7 scènes · 8 boutons,
+   recherche, étiquettes, prix · 9 cartes d'article · 10 entrées par besoin
+   11 packs et castelet · 12 coulisses · 13 pied de page · 14 catégorie
+   15 fiche produit · 16 mouvement · 17 mouvement réduit
+   ========================================================================== */
+
+/* Polices retenues : Patrick Hand (titres) et Nunito (texte).
+   fichier .woff2 à ajouter localement, licence à vérifier.
+   Aucun fichier de police n'est livré : tant qu'ils manquent, la pile de repli
+   s'applique. Bloc à activer une fois les fichiers posés dans polices/ (posés le 02.12, licence OFL : voir polices/LICENCES.md). */
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("polices/patrick-hand-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("polices/nunito-variable.woff2") format("woff2");
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+
+/* 1. Variables ============================================================ */
+:root {
+  /* Couleurs par rôle */
+  --fond: #FFD23F;            /* jaune soleil, dominante */
+  --surface: #FFF6D6;         /* papier crème */
+  --texte: #2B2230;           /* texte, cernes des champs */
+  --action: #B8456B;          /* bouton, rideaux ; texte sur crème seulement */
+  --accent: #E9A7B8;          /* étiquette d'âge, second papier */
+  --rose-pale: #EBC0C8;       /* vieux rose de marque (C4.2) */
+  /* Tons dérivés, déclarés au plan de piste */
+  --action-fonce: #8E3251;    /* lien sur jaune ou rose, survol, plis */
+  --fond-profond: #F2B81C;    /* décor seulement */
+  --ombre: rgba(43, 34, 48, .22);
+
+  /* Polices (piles de repli) */
+  --police-titres: "Patrick Hand", "Chalkboard SE", "Comic Neue", "Segoe Print", "Comic Sans MS", cursive;
+  --police-texte: "Nunito", ui-rounded, "Varela Round", "Quicksand", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+
+  /* Corps et titres */
+  --t-corps: 1rem;
+  --t-h1: clamp(2rem, 1.3rem + 3vw, 3.75rem);
+  --t-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --t-h3: 1.375rem;
+
+  /* Espacements (base 24 px) */
+  --pas: 24px;
+  --pas-quart: 6px;
+  --pas-demi: 12px;
+  --pas-2: 48px;
+  --pas-3: 72px;
+  --pas-4: 96px;
+  --gouttiere: 16px;
+  --espace-scene: var(--pas-2);
+
+  /* Forme */
+  --rayon: 6px;
+  --rayon-petit: 4px;
+  --cible: 44px;
+
+  /* Signature : découpe à bord franc, ombre nette et décalée */
+  --ombre-papier: 6px 7px 0 var(--ombre);
+  --ombre-papier-haute: 10px 12px 0 var(--ombre);
+  --ombre-petite: 3px 4px 0 var(--ombre);
+
+  /* Formes de découpe (masques : la couleur vient de la variable de fond) */
+  --forme-festons: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cpath d='M0 0h48a24 24 0 0 1-48 0z'/%3E%3C/svg%3E");
+  --forme-dents: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='18' viewBox='0 0 32 18'%3E%3Cpath d='M0 0h32L16 18z'/%3E%3C/svg%3E");
+  --forme-vagues: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='22' viewBox='0 0 80 22'%3E%3Cpath d='M0 0H80V11C70 11 70 21 60 21S50 11 40 11 30 21 20 21 10 11 0 11z'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 768px) {
+  :root {
+    --t-corps: 1.0625rem;
+    --gouttiere: 24px;
+    --espace-scene: var(--pas-3);
+  }
+}
+@media (min-width: 1200px) {
+  :root { --espace-scene: var(--pas-4); }
+}
+
+/* 2. Base ================================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: var(--t-corps);
+  font-weight: 400;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+img, svg { max-width: 100%; }
+img { height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--police-titres);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: .01em;
+  margin: 0 0 var(--pas-demi);
+  text-wrap: balance;
+}
+h1 { font-size: var(--t-h1); }
+h2 { font-size: var(--t-h2); }
+h3 { font-size: var(--t-h3); }
+
+p { margin: 0 0 var(--pas-demi); }
+ul, ol { margin: 0 0 var(--pas-demi); padding-left: 1.25em; }
+
+a {
+  color: var(--action-fonce);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--texte); }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+/* Focus : contour plein, toujours visible */
+:focus-visible {
+  outline: 3px solid var(--texte);
+  outline-offset: 3px;
+}
+.preversion :focus-visible,
+.pied :focus-visible {
+  outline-color: var(--surface);
+}
+
+/* 3. Utilitaires ========================================================== */
+.largeur {
+  width: min(100% - 2 * var(--gouttiere), 1200px);
+  margin-inline: auto;
+}
+
+.vh {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.evitement {
+  position: absolute;
+  left: 12px; top: -90px;
+  z-index: 100;
+  display: inline-flex; align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--texte);
+  color: var(--surface);
+  font-weight: 800;
+  border-radius: var(--rayon);
+}
+.evitement:hover { color: var(--surface); }
+.evitement:focus {
+  top: 10px;
+  outline: 3px solid var(--surface);
+  outline-offset: 2px;
+}
+
+/* 4. Préversion et en-tête ================================================ */
+.preversion {
+  margin: 0;
+  padding: 8px var(--gouttiere);
+  background: var(--texte);
+  color: var(--surface);
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.preversion strong {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 8px;
+  background: var(--fond);
+  color: var(--texte);
+  font-weight: 800;
+  border-radius: var(--rayon-petit);
+  transform: rotate(-2deg);
+}
+
+.barre {
+  position: relative;
+  z-index: 8;
+  background: var(--surface);
+}
+.barre__int {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-height: 64px;
+  padding-block: 8px;
+}
+
+/* Enseigne : nom de la boutique en texte, emplacement réservé au logo */
+.enseigne {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 10px;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police-titres);
+  font-size: clamp(1.25rem, .6rem + 3vw, 1.75rem);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-petite);
+  transform: rotate(-2deg);
+}
+.enseigne:hover { color: var(--texte); }
+
+.menu { margin-left: auto; }
+.menu ul {
+  display: flex;
+  gap: 2px;
+  margin: 0; padding: 0;
+  list-style: none;
+}
+.menu a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 10px;
+  justify-content: center;
+  color: var(--texte);
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: var(--rayon);
+}
+.menu a:hover { background: var(--fond); }
+.menu a[aria-current="page"] { box-shadow: inset 0 -4px 0 var(--action); }
+.menu svg { flex: none; }
+.menu__secondaire { display: none; }
+
+@media (max-width: 479px) {
+  .menu__texte {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 700px) {
+  .barre__int { gap: 8px 16px; }
+  .menu__secondaire { display: block; }
+}
+
+/* 5. Lambrequin et découpes =============================================== */
+/* Lambrequin : bande de rideau festonnée, sous l'en-tête ou en haut de scène */
+.lambrequin {
+  position: relative;
+  z-index: 6;
+  height: 14px;
+  background: var(--action-fonce);
+  pointer-events: none;
+}
+.lambrequin::before,
+.lambrequin::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 22px;
+  -webkit-mask: var(--forme-festons) repeat-x left top / 44px 22px;
+          mask: var(--forme-festons) repeat-x left top / 44px 22px;
+}
+.lambrequin::before { top: calc(100% + 6px); background: var(--ombre); }
+.lambrequin::after { top: calc(100% - 1px); background: var(--action); }
+
+/* Bord de scène découpé : il déborde sur la scène suivante et y pose son ombre */
+.decoupe {
+  --forme: var(--forme-festons);
+  --forme-taille: 48px 24px;
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(100% - 1px);
+  z-index: 2;
+  height: 36px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.decoupe::before,
+.decoupe::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 26px;
+  -webkit-mask: var(--forme) repeat-x left top / var(--forme-taille);
+          mask: var(--forme) repeat-x left top / var(--forme-taille);
+}
+.decoupe::before { top: 7px; background: var(--ombre); }
+.decoupe::after { background: var(--scene-fond, var(--fond)); }
+.decoupe--dents { --forme: var(--forme-dents); --forme-taille: 32px 18px; }
+.decoupe--vagues { --forme: var(--forme-vagues); --forme-taille: 80px 22px; }
+
+/* 6. Rideau d'ouverture (accueil) ========================================= */
+.ouverture {
+  position: relative;
+  overflow: hidden;
+  background: var(--fond);
+  padding: 124px var(--gouttiere) 104px;
+}
+.ouverture__decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.decor { position: absolute; display: block; }
+
+.decor--soleil { top: 44px; right: 54px; width: 76px; }
+.decor--nuage-1 { top: 62px; left: 50px; width: 104px; }
+.decor--nuage-2,
+.decor--nuage-3 { display: none; }
+.decor--collines {
+  left: 0; bottom: -1px;
+  width: 100%;
+  height: clamp(70px, 11vw, 170px);
+}
+
+/* Étoiles suspendues à un fil */
+.suspendu {
+  --long: 50px;
+  position: absolute;
+  top: 0;
+  width: clamp(28px, 4vw, 50px);
+  padding-top: var(--long);
+}
+.suspendu::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 50%;
+  width: 2px;
+  height: calc(var(--long) + 6px);
+  margin-left: -1px;
+  background: var(--texte);
+}
+.suspendu img { position: relative; display: block; width: 100%; }
+.suspendu--1 { left: 50%; --long: 52px; }
+.suspendu--2,
+.suspendu--3 { display: none; }
+
+/* Rideaux latéraux */
+.rideau {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: clamp(40px, 11vw, 180px);
+}
+.rideau--gauche { left: 0; }
+.rideau--droite { right: 0; transform: scaleX(-1); }
+.rideau img {
+  display: block;
+  width: 100%; height: 100%;
+  max-width: none;
+  transform-origin: left center;
+}
+.lambrequin--scene {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+}
+
+/* L'affiche : deux feuilles superposées, la recherche dessus */
+.ouverture__affiche {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  margin-inline: auto;
+  padding: 20px 20px 16px;
+}
+.ouverture__affiche::before,
+.ouverture__affiche::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-papier);
+}
+.ouverture__affiche::before { background: var(--accent); transform: rotate(-2deg); }
+.ouverture__affiche::after { background: var(--surface); }
+.ouverture__affiche h1 { margin-bottom: 8px; }
+.ouverture__chapeau { max-width: 34em; }
+
+.souvent {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 4px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.souvent li:first-child { font-weight: 700; margin-right: 4px; }
+.souvent a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  padding: 0 8px;
+  color: var(--action);
+  font-weight: 700;
+}
+.souvent a:hover { color: var(--action-fonce); }
+
+@media (min-width: 768px) {
+  .ouverture { padding: 168px var(--gouttiere) 176px; }
+  .ouverture__affiche { padding: 36px 44px 28px; }
+  .decor--soleil { top: 60px; right: 13%; width: 120px; }
+  .decor--nuage-1 { top: 78px; left: 13%; width: 150px; }
+  .suspendu--1 { left: 38%; --long: 84px; }
+  .suspendu--2 { display: block; left: 58%; --long: 56px; }
+}
+@media (min-width: 1200px) {
+  .ouverture { padding: 190px var(--gouttiere) 230px; }
+  .decor--soleil { top: 76px; right: 15%; width: 150px; }
+  .decor--nuage-1 { top: 120px; left: 14%; width: 200px; }
+  .decor--nuage-2 { display: block; top: 300px; right: 13%; width: 170px; }
+  .decor--nuage-3 { display: block; top: 360px; left: 16%; width: 130px; }
+  .suspendu--1 { left: 31%; --long: 104px; }
+  .suspendu--2 { left: 48%; --long: 62px; }
+  .suspendu--3 { display: block; left: 61%; --long: 112px; }
+}
+
+/* 7. Scènes =============================================================== */
+.scene {
+  --scene-fond: var(--fond);
+  position: relative;
+  background: var(--scene-fond);
+  padding-block: calc(var(--espace-scene) + 28px) var(--espace-scene);
+}
+.scene--creme { --scene-fond: var(--surface); }
+.scene--rose { --scene-fond: var(--rose-pale); }
+.scene--premiere { padding-top: var(--espace-scene); }
+.scene--sous-lambrequin { padding-top: 56px; }
+
+.scene__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: var(--pas);
+}
+.scene__tete h2 { margin-bottom: 4px; }
+.scene__tete p:not(.pancarte) { margin: 0; max-width: 36em; }
+
+/* Pancarte : petit écriteau de scène, de travers */
+.pancarte {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 2px 14px 3px;
+  background: var(--texte);
+  color: var(--surface);
+  font-family: var(--police-titres);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  border-radius: var(--rayon-petit);
+  box-shadow: var(--ombre-petite);
+  transform: rotate(-2deg);
+}
+
+@media (min-width: 768px) {
+  .scene__tete { margin-bottom: var(--pas-2); }
+}
+
+/* 8. Boutons, recherche, étiquettes, prix ================================= */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 22px;
+  background: var(--action);
+  color: var(--surface);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--rayon);
+  box-shadow: 4px 5px 0 var(--ombre);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.bouton:hover {
+  background: var(--action-fonce);
+  color: var(--surface);
+  transform: translate(-1px, -2px);
+  box-shadow: 6px 8px 0 var(--ombre);
+}
+.bouton:active {
+  transform: translate(3px, 4px);
+  box-shadow: 1px 1px 0 var(--ombre);
+}
+.bouton--papier {
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: inset 0 0 0 2px var(--texte), 4px 5px 0 var(--ombre);
+}
+.bouton--papier:hover {
+  background: var(--texte);
+  color: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--texte), 6px 8px 0 var(--ombre);
+}
+.bouton--grand {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.1875rem;
+}
+
+/* Recherche */
+.recherche__label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+.recherche__ligne { display: flex; gap: 8px; }
+.recherche__champ {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  background: var(--surface);
+  color: var(--texte);
+  font-size: 1rem;
+  border: 2px solid var(--texte);
+  border-radius: var(--rayon);
+  box-shadow: inset 3px 3px 0 rgba(43, 34, 48, .1);
+  -webkit-appearance: none;
+          appearance: none;
+}
+.recherche__champ::placeholder { color: var(--texte); opacity: .72; }
+.recherche__bouton { flex: none; padding-inline: 16px; }
+
+.recherche--entete { flex: 1 1 100%; order: 3; }
+.recherche--entete .recherche__bouton { min-width: 48px; padding-inline: 12px; }
+@media (min-width: 700px) {
+  .recherche--entete {
+    flex: 1 1 240px;
+    order: 0;
+    max-width: 420px;
+    margin-left: 16px;
+  }
+}
+
+/* Étiquettes (âge, format, thème) */
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0; padding: 0;
+  list-style: none;
+}
+.etiquette {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: var(--rayon-petit);
+}
+.etiquette--age { background: var(--accent); color: var(--texte); }
+.etiquette--format { box-shadow: inset 0 0 0 2px var(--texte); color: var(--texte); }
+.etiquette--theme { background: var(--texte); color: var(--surface); }
+
+/* Étiquette de prix : billet jaune perforé, accroché de travers */
+.prix {
+  --prix-fond: var(--fond);
+  --prix-trou: var(--surface);
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: .3em;
+  margin: 0;
+  padding: 3px 9px 3px 20px;
+  background: var(--prix-fond);
+  color: var(--texte);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+  border-radius: var(--rayon-petit);
+  box-shadow: var(--ombre-petite);
+}
+.prix::before {
+  content: "";
+  position: absolute;
+  left: 7px; top: 50%;
+  width: 7px; height: 7px;
+  margin-top: -3.5px;
+  background: var(--prix-trou);
+  border-radius: 50%;
+}
+.prix__des { font-weight: 700; }
+.prix--sur-jaune { --prix-fond: var(--surface); --prix-trou: var(--fond); }
+.prix--sur-rose { --prix-trou: var(--rose-pale); }
+.prix--grand {
+  padding: 4px 14px 4px 28px;
+  font-size: 1.5rem;
+  transform: rotate(-2deg);
+}
+.prix--grand::before { left: 10px; width: 9px; height: 9px; margin-top: -4.5px; }
+
+/* Liste à puces de papier */
+.liste-coches { margin: 0 0 var(--pas); padding: 0; list-style: none; }
+.liste-coches li { position: relative; padding-left: 28px; margin-bottom: 6px; }
+.liste-coches li::before {
+  content: "";
+  position: absolute;
+  left: 4px; top: .5em;
+  width: 11px; height: 11px;
+  background: var(--action);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* 9. Cartes d'article (castelets) ========================================= */
+.articles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--pas) var(--pas-demi);
+  margin: 0; padding: 0;
+  list-style: none;
+}
+.article {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "scene" "titre" "etiquettes";
+  padding: 10px 10px 14px;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-papier);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+/* Pas de grille au cordeau : cartes de travers, hauteurs libres */
+.article:nth-child(3n+1) { transform: rotate(-1.2deg); }
+.article:nth-child(3n+2) { transform: rotate(.9deg) translateY(8px); }
+.article:nth-child(3n)   { transform: rotate(-.5deg) translateY(-3px); }
+.article:nth-child(4n)   { transform: rotate(1deg) translateY(5px); }
+.article:hover,
+.article:focus-within {
+  transform: rotate(0deg) translate(-2px, -4px);
+  box-shadow: var(--ombre-papier-haute);
+}
+
+.article__scene {
+  grid-area: scene;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--fond);
+  border-radius: var(--rayon-petit);
+}
+.article__scene img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+/* Petit lambrequin au-dessus de chaque scène */
+.article__scene::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  z-index: 1;
+  height: 11px;
+  background: var(--action);
+  -webkit-mask: var(--forme-festons) repeat-x left top / 22px 11px;
+          mask: var(--forme-festons) repeat-x left top / 22px 11px;
+}
+
+.article__titre {
+  grid-area: titre;
+  margin: 24px 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.15;
+  hyphens: auto;
+}
+.article__titre a { color: var(--texte); text-decoration: none; }
+.article__titre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: var(--rayon);
+}
+.article__titre a:focus-visible { outline: none; }
+.article__titre a:focus-visible::after {
+  outline: 3px solid var(--texte);
+  outline-offset: 4px;
+}
+.article:hover .article__titre a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.article .prix {
+  grid-area: scene;
+  align-self: end;
+  justify-self: end;
+  z-index: 2;
+  transform: translate(5px, 55%) rotate(3deg);
+}
+.article .etiquettes { grid-area: etiquettes; }
+
+@media (min-width: 700px) {
+  .articles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pas-2) var(--pas); }
+  .article { padding: 14px 14px 18px; }
+  .article__titre { margin-top: 28px; font-size: 1.5rem; }
+  .article__scene::before {
+    height: 14px;
+    -webkit-mask-size: 28px 14px;
+            mask-size: 28px 14px;
+  }
+  .article .prix { font-size: 1.1875rem; transform: translate(8px, 55%) rotate(3deg); }
+  .articles--suggestions > :nth-child(4) { display: none; }
+}
+@media (min-width: 1200px) {
+  .articles { gap: var(--pas-3) var(--pas-2); }
+  .article { padding: 16px 16px 22px; }
+}
+
+/* 10. Entrées par besoin ================================================== */
+.besoins { display: grid; gap: var(--pas); }
+.besoins__pancarte p:last-child { margin-bottom: 0; max-width: 30em; }
+.besoins__liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pas) var(--pas-demi);
+  margin: 0; padding: 0 0 16px;
+  list-style: none;
+}
+.besoins__liste li:nth-child(1) { transform: rotate(-1.5deg); }
+.besoins__liste li:nth-child(2) { transform: rotate(1deg) translateY(16px); }
+.besoins__liste li:nth-child(3) { transform: rotate(1.2deg); }
+.besoins__liste li:nth-child(4) { transform: rotate(-1deg) translateY(16px); }
+
+/* Chaque entrée est une porte de décor, découpée en arche */
+.besoin {
+  --besoin-fond: var(--fond);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  padding: 26px 10px 16px;
+  background: var(--besoin-fond);
+  color: var(--texte);
+  text-align: center;
+  text-decoration: none;
+  border-radius: 50% 50% var(--rayon) var(--rayon) / 84px 84px var(--rayon) var(--rayon);
+  box-shadow: var(--ombre-papier);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.besoin:hover,
+.besoin:focus-visible {
+  color: var(--texte);
+  transform: translateY(-5px);
+  box-shadow: var(--ombre-papier-haute);
+}
+.besoin img { display: block; width: 76px; height: 76px; }
+.besoin__nom {
+  font-family: var(--police-titres);
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.1;
+  hyphens: auto;
+  max-width: 100%;
+}
+.besoin__detail { font-size: 1rem; line-height: 1.35; }
+.besoin--rose { --besoin-fond: var(--rose-pale); }
+.besoin--accent { --besoin-fond: var(--accent); }
+
+@media (min-width: 700px) {
+  .besoins__liste { gap: var(--pas-2) var(--pas); }
+  .besoin { padding: 36px 20px 24px; }
+  .besoin img { width: 104px; height: 104px; }
+}
+@media (min-width: 1000px) {
+  .besoins {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: var(--pas-2);
+  }
+}
+
+/* 11. Packs de saison et castelet ========================================= */
+.packs { display: grid; gap: var(--pas-2); align-items: center; }
+.packs__texte .prix { margin: 4px 0 var(--pas-demi); }
+.packs__texte .etiquettes { margin-bottom: var(--pas); }
+.packs__aussi { margin: var(--pas-demi) 0 0; }
+.packs__aussi a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  font-weight: 700;
+}
+
+/* Castelet : le cadre de théâtre autour d'une scène illustrée */
+.castelet {
+  position: relative;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-papier-haute);
+  transform: rotate(-1.5deg);
+}
+.castelet__scene {
+  display: block;
+  width: 100%;
+  border-radius: var(--rayon-petit);
+}
+.castelet::after {
+  content: "";
+  position: absolute;
+  left: 12px; right: 12px; top: 12px;
+  height: 18px;
+  background: var(--action);
+  -webkit-mask: var(--forme-festons) repeat-x left top / 36px 18px;
+          mask: var(--forme-festons) repeat-x left top / 36px 18px;
+}
+.castelet__rideau {
+  position: absolute;
+  top: 12px; bottom: 12px;
+  width: 11%;
+  overflow: hidden;
+}
+.castelet__rideau--gauche { left: 12px; border-radius: var(--rayon-petit) 0 0 var(--rayon-petit); }
+.castelet__rideau--droite { right: 12px; transform: scaleX(-1); border-radius: var(--rayon-petit) 0 0 var(--rayon-petit); }
+.castelet__rideau img { display: block; width: 100%; height: 100%; max-width: none; }
+
+@media (min-width: 768px) {
+  .castelet { padding: 18px; }
+  .castelet::after {
+    left: 18px; right: 18px; top: 18px;
+    height: 24px;
+    -webkit-mask-size: 48px 24px;
+            mask-size: 48px 24px;
+  }
+  .castelet__rideau { top: 18px; bottom: 18px; }
+  .castelet__rideau--gauche { left: 18px; }
+  .castelet__rideau--droite { right: 18px; }
+}
+@media (min-width: 900px) {
+  .packs { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--pas-3); }
+}
+
+/* 12. Coulisses (livraison, à propos) ===================================== */
+.notes {
+  display: grid;
+  gap: var(--pas);
+  margin: var(--pas) 0 var(--pas-demi);
+  padding: 0;
+  list-style: none;
+}
+.note {
+  --note-fond: var(--fond);
+  position: relative;
+  padding: 28px 18px 14px;
+  background: var(--note-fond);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-papier);
+}
+.note:nth-child(1) { transform: rotate(-1.2deg); }
+.note:nth-child(2) { transform: rotate(.8deg); }
+.note:nth-child(3) { transform: rotate(-.6deg); }
+.note--rose { --note-fond: var(--rose-pale); }
+.note--accent { --note-fond: var(--accent); }
+/* Pince qui tient la note au fil des coulisses */
+.note::before {
+  content: "";
+  position: absolute;
+  top: -12px; left: 50%;
+  width: 14px; height: 30px;
+  margin-left: -7px;
+  background: var(--action-fonce);
+  border-radius: 3px;
+  box-shadow: 2px 3px 0 var(--ombre);
+}
+.note h3 { margin-bottom: 6px; }
+.note p { margin-bottom: 6px; }
+.note__picto { display: block; width: 48px; height: 48px; margin-bottom: 6px; }
+.picto-papier { fill: var(--surface); }
+.picto-trait {
+  fill: none;
+  stroke: var(--texte);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.demo { font-style: italic; }
+
+.apropos {
+  display: grid;
+  gap: var(--pas);
+  align-items: center;
+  margin-top: var(--pas-2);
+}
+.apropos img { display: block; width: 110px; }
+.apropos p { max-width: 38em; }
+
+@media (min-width: 768px) {
+  .notes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--pas-2);
+    padding-top: 24px;
+    border-top: 3px solid var(--texte);   /* le fil des coulisses */
+  }
+  .note::before { top: -40px; height: 34px; }
+  .apropos { grid-template-columns: 150px minmax(0, 1fr); }
+  .apropos img { width: 150px; }
+}
+
+/* 13. Pied de page ======================================================== */
+.pied {
+  position: relative;
+  background: var(--texte);
+  color: var(--surface);
+  padding: calc(var(--espace-scene) + 20px) 0 var(--pas-2);
+}
+.pied__int { display: grid; gap: var(--pas); }
+.pied__enseigne {
+  margin: 0 0 6px;
+  font-family: var(--police-titres);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.pied h2 { font-size: 1.375rem; margin-bottom: 4px; }
+.pied ul { margin: 0; padding: 0; list-style: none; }
+.pied a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  color: var(--accent);
+  font-weight: 700;
+}
+.pied a:hover { color: var(--surface); }
+.hors-maquette {
+  padding: 14px 16px;
+  border: 2px dashed var(--accent);
+  border-radius: var(--rayon);
+  scroll-margin-top: 24px;
+}
+.hors-maquette p:last-child { margin-bottom: 0; }
+.hors-maquette:target {
+  background: var(--surface);
+  color: var(--texte);
+  border: 2px solid var(--surface);
+}
+.pied__fin { margin: var(--pas) 0 0; }
+
+@media (min-width: 768px) {
+  .pied__int { grid-template-columns: 1.1fr .8fr 1.5fr; gap: var(--pas-2); }
+}
+
+/* 14. Catégorie =========================================================== */
+.rayon__tete { position: relative; }
+.rayon__tete h1 { position: relative; margin-bottom: var(--pas-demi); }
+.rayon__nuage {
+  position: absolute;
+  right: 0; top: -22px;
+  width: 96px;
+  pointer-events: none;
+}
+
+.tri { display: grid; gap: var(--pas-demi); margin-bottom: var(--pas-demi); }
+
+/* Tiroirs de filtres : quatre onglets, un panneau qui se déplie (sans script) */
+.filtres {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.tiroir summary {
+  display: block;
+  min-height: 48px;
+  padding: 0 4px;
+  background: var(--surface);
+  color: var(--texte);
+  font-weight: 800;
+  line-height: 48px;
+  text-align: center;
+  white-space: nowrap;
+  list-style: none;
+  border-radius: var(--rayon);
+  box-shadow: inset 0 0 0 2px var(--texte), var(--ombre-petite);
+  cursor: pointer;
+  -webkit-user-select: none;
+          user-select: none;
+}
+.tiroir summary::-webkit-details-marker { display: none; }
+.tiroir summary::marker { content: ""; }
+.tiroir summary:hover { background: var(--rose-pale); }
+.tiroir[open] summary {
+  background: var(--texte);
+  color: var(--surface);
+}
+.tiroir__fond {
+  position: absolute;
+  left: 0; right: 0;
+  top: calc(100% + 10px);
+  z-index: 20;
+  padding: 12px 16px 16px;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  box-shadow: inset 0 0 0 2px var(--texte), var(--ombre-papier-haute);
+}
+.tiroir__champ { min-width: 0; margin: 0; padding: 0; border: 0; }
+.tiroir__cases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0 var(--pas-demi);
+  margin: 0 0 var(--pas-demi);
+}
+.case {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: var(--cible);
+  font-weight: 700;
+  cursor: pointer;
+}
+.case input {
+  flex: none;
+  width: 24px; height: 24px;
+  margin: 0;
+  accent-color: var(--action);
+}
+
+.compteur { margin: var(--pas-demi) 0 var(--pas); }
+.compteur strong {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 10px;
+  background: var(--texte);
+  color: var(--surface);
+  font-family: var(--police-titres);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.4;
+  border-radius: var(--rayon-petit);
+  transform: rotate(-2deg);
+}
+.simulation {
+  max-width: 44em;
+  margin: var(--pas-2) 0 0;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-papier);
+}
+
+@media (min-width: 700px) {
+  .filtres { display: flex; flex-wrap: wrap; gap: var(--pas-demi); }
+  .tiroir summary { min-width: 132px; padding: 0 16px; }
+  .tiroir summary::after {
+    content: "";
+    display: inline-block;
+    width: 0; height: 0;
+    margin-left: 8px;
+    vertical-align: middle;
+    border: 6px solid transparent;
+    border-top-color: currentColor;
+    border-bottom-width: 0;
+  }
+  .tiroir[open] summary::after { transform: rotate(180deg); }
+  .rayon__nuage { width: 170px; top: -30px; right: 4%; }
+}
+@media (min-width: 900px) {
+  .tri {
+    grid-template-columns: minmax(280px, 420px) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--pas);
+  }
+}
+
+/* 15. Fiche produit ======================================================= */
+.fil ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  margin: 0 0 var(--pas-demi);
+  padding: 0;
+  list-style: none;
+}
+.fil li { display: inline-flex; align-items: center; min-height: var(--cible); }
+.fil li + li::before { content: "\203A"; margin-right: 6px; font-weight: 800; }
+.fil a { display: inline-flex; align-items: center; min-height: var(--cible); font-weight: 700; }
+
+.fiche {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "tete" "scene" "achat" "detail";
+  gap: var(--pas);
+}
+.fiche__tete { grid-area: tete; }
+.fiche__tete h1 { margin-bottom: var(--pas-demi); }
+.fiche__tete .prix { margin-bottom: 14px; }
+.fiche__scene { grid-area: scene; padding: 4px 6px 8px 2px; }
+.fiche__achat {
+  grid-area: achat;
+  padding: 18px 16px 20px;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-papier);
+}
+.fiche__detail { grid-area: detail; }
+.fiche__detail h2 { font-size: 1.75rem; }
+
+/* Choix du format : deux billets (boutons radio) */
+.formats { min-width: 0; margin: 0 0 var(--pas); padding: 0; border: 0; }
+.formats legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-family: var(--police-titres);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+.formats__grille {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pas-demi);
+}
+.formats__radio {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  margin: 0;
+}
+.billet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: var(--cible);
+  padding: 12px 12px 14px;
+  background: var(--surface);
+  border-radius: var(--rayon);
+  box-shadow: inset 0 0 0 2px var(--texte);
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.billet__nom { font-family: var(--police-titres); font-size: 1.375rem; line-height: 1.15; }
+.billet__prix { font-size: 1.1875rem; font-weight: 800; }
+.billet__delai { font-size: 1rem; line-height: 1.35; }
+.formats__radio:checked + .billet {
+  background: var(--fond);
+  box-shadow: inset 0 0 0 3px var(--texte), 5px 6px 0 var(--ombre);
+  transform: rotate(-1deg);
+}
+/* Pastille « choisi » : coche crème sur rond sombre (teinte reprise de --surface) */
+.formats__radio:checked + .billet::after {
+  content: "";
+  position: absolute;
+  top: -10px; right: -6px;
+  width: 28px; height: 28px;
+  background: var(--texte) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.8' fill='none' stroke='%23FFF6D6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  border-radius: 50%;
+}
+.formats__radio:focus-visible + .billet {
+  outline: 3px solid var(--texte);
+  outline-offset: 3px;
+}
+/* Récapitulatif qui suit le choix, sans script */
+.recap {
+  display: none;
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  font-weight: 700;
+}
+#format-numerique:checked ~ .recap--numerique,
+#format-imprime:checked ~ .recap--imprime { display: block; }
+
+.port {
+  margin: var(--pas) 0 0;
+  padding: 12px 14px;
+  background: var(--rose-pale);
+  border-radius: var(--rayon);
+}
+.port p { margin-bottom: 4px; }
+.port p:last-child { margin-bottom: 0; }
+
+@media (min-width: 768px) {
+  .fiche__achat { padding: 28px 28px 30px; }
+}
+@media (min-width: 900px) {
+  .fiche {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "scene tete"
+      "scene achat"
+      "detail achat";
+    column-gap: var(--pas-2);
+    align-items: start;
+  }
+}
+
+/* 16. Mouvement (niveau 2 : une ouverture, des plans qui se relèvent) ===== */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Les rideaux s'écartent une fois */
+  @keyframes ecarter {
+    from { transform: scaleX(2.6); }
+    to   { transform: scaleX(1); }
+  }
+  .ouverture .rideau img { animation: ecarter 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+
+  /* Les nuages et les étoiles prennent leur place une fois */
+  @keyframes glisser {
+    from { translate: -36px 0; }
+    to   { translate: 0 0; }
+  }
+  @keyframes glisser-retour {
+    from { translate: 36px 0; }
+    to   { translate: 0 0; }
+  }
+  @keyframes descendre {
+    from { translate: 0 -40px; }
+    to   { translate: 0 0; }
+  }
+  .decor--nuage-1, .decor--nuage-3 { animation: glisser 1.4s ease-out both; }
+  .decor--nuage-2 { animation: glisser-retour 1.4s ease-out both; }
+  .suspendu { animation: descendre .9s ease-out both; }
+
+  /* Au défilement, les plans de papier se relèvent (navigateurs qui le gèrent).
+     Seule la position bouge : rien n'est jamais caché. */
+  @supports (animation-timeline: view()) {
+    @keyframes lever {
+      from { translate: 0 30px; }
+      to   { translate: 0 0; }
+    }
+    .leve {
+      animation: lever linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+/* 17. Mouvement réduit : tout est en place, rien ne bouge ================= */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* Survol et appui : plus aucun déplacement, seule l'ombre ou la teinte change */
+  .besoin:hover, .besoin:focus-visible,
+  .bouton:hover, .bouton:active { transform: none; }
+  .article:nth-child(3n+1):hover, .article:nth-child(3n+1):focus-within { transform: rotate(-1.2deg); }
+  .article:nth-child(3n+2):hover, .article:nth-child(3n+2):focus-within { transform: rotate(.9deg) translateY(8px); }
+  .article:nth-child(3n):hover, .article:nth-child(3n):focus-within { transform: rotate(-.5deg) translateY(-3px); }
+  .article:nth-child(4n):hover, .article:nth-child(4n):focus-within { transform: rotate(1deg) translateY(5px); }
+}

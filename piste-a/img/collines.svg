@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 170" preserveAspectRatio="none">
+  <!-- Deux plans de collines : le plan crème rejoint la scène suivante. -->
+  <path fill="#F2B81C" d="M0 170V96C150 40 300 30 470 78S760 150 960 84 1300 20 1440 70V170Z"/>
+  <path fill="#2B2230" fill-opacity=".16" d="M0 170V112C200 62 380 142 620 118S1040 52 1440 110V170Z"/>
+  <path fill="#FFF6D6" d="M0 170V120C200 70 380 150 620 126S1040 60 1440 118V170Z"/>
+</svg>

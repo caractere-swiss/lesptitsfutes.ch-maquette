@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 110" width="220" height="110">
+  <defs>
+    <filter id="o" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="5" dy="6" stdDeviation="0" flood-color="#2B2230" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <g fill="#EBC0C8" filter="url(#o)">
+    <circle cx="70" cy="58" r="32"/>
+    <circle cx="116" cy="50" r="28"/>
+    <circle cx="154" cy="64" r="24"/>
+    <rect x="40" y="60" width="140" height="30" rx="15"/>
+  </g>
+</svg>

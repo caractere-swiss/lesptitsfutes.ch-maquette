@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cartes de lecture niveau 1 · Les P’tits Futés (préversion)</title>
+  <meta name="description" content="Préversion de maquette : fiche de l’article Cartes de lecture niveau 1, en version numérique ou imprimée.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <p class="preversion"><strong>Préversion</strong> contenus et prix fictifs</p>
+
+  <header class="entete">
+    <div class="barre">
+      <div class="barre__int largeur">
+        <!-- Emplacement réservé au logo : en attendant le fichier, le nom de la boutique est écrit en texte. -->
+        <a class="enseigne" href="index.html">Les P’tits Futés</a>
+        <form class="recherche recherche--entete" role="search" action="categorie.html" method="get">
+          <label class="vh" for="recherche-entete">Chercher un article</label>
+          <div class="recherche__ligne">
+            <input class="recherche__champ" type="search" id="recherche-entete" name="q" placeholder="Chercher un article" autocomplete="off">
+            <button class="bouton recherche__bouton" type="submit">
+              <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 13l5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              <span class="vh">Chercher</span>
+            </button>
+          </div>
+        </form>
+        <nav class="menu" aria-label="Navigation principale">
+          <ul>
+            <li><a href="categorie.html">Articles</a></li>
+            <li class="menu__secondaire"><a href="index.html#coulisses">Livraison</a></li>
+            <li>
+              <a href="#hors-maquette" aria-label="Panier, inactif dans cette préversion">
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 9h18l-2 11H5z" fill="currentColor"/><path d="M8 9l3-5M16 9l-3-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <span class="menu__texte">Panier</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <div class="lambrequin" aria-hidden="true"></div>
+
+  <main id="contenu">
+    <section class="scene scene--sous-lambrequin" aria-labelledby="titre-fiche">
+      <div class="largeur">
+
+        <nav class="fil" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="categorie.html">Lecture</a></li>
+            <li aria-current="page">Cartes de lecture niveau 1</li>
+          </ol>
+        </nav>
+
+        <div class="fiche">
+
+          <div class="fiche__tete">
+            <h1 id="titre-fiche">Cartes de lecture niveau 1</h1>
+            <p class="prix prix--grand prix--sur-jaune"><span class="vh">Prix&nbsp;: </span><span class="prix__des">dès</span> 1,50&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>5 à 7 ans</li>
+              <li class="etiquette etiquette--theme"><span class="vh">Thème&nbsp;: </span>Lecture</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </div>
+
+          <div class="fiche__scene">
+            <div class="castelet">
+              <img class="castelet__scene" src="img/scene-cartes-lecture.svg" alt="Illustration : trois cartes de lecture présentées sur une petite scène de papier, sous un rideau de théâtre." width="240" height="180">
+              <span class="castelet__rideau castelet__rideau--gauche" aria-hidden="true"><img src="img/rideau.svg" alt=""></span>
+              <span class="castelet__rideau castelet__rideau--droite" aria-hidden="true"><img src="img/rideau.svg" alt=""></span>
+            </div>
+          </div>
+
+          <div class="fiche__achat">
+            <form action="produit.html#hors-maquette" method="get">
+              <fieldset class="formats">
+                <legend>Choisir le format</legend>
+                <div class="formats__grille">
+                  <input class="formats__radio" type="radio" name="format" id="format-numerique" value="numerique" checked>
+                  <label class="billet" for="format-numerique">
+                    <span class="billet__nom">Numérique</span>
+                    <span class="billet__prix">1,50&nbsp;CHF</span>
+                    <span class="billet__delai">Fichier PDF reçu tout de suite, à imprimer chez vous.</span>
+                  </label>
+
+                  <input class="formats__radio" type="radio" name="format" id="format-imprime" value="imprime">
+                  <label class="billet" for="format-imprime">
+                    <span class="billet__nom">Imprimé</span>
+                    <span class="billet__prix">4,50&nbsp;CHF</span>
+                    <span class="billet__delai">Cartes imprimées, postées sous 3 jours ouvrables.</span>
+                  </label>
+
+                  <p class="recap recap--numerique">Votre choix&nbsp;: version numérique, 1,50&nbsp;CHF, disponible tout de suite.</p>
+                  <p class="recap recap--imprime">Votre choix&nbsp;: version imprimée, 4,50&nbsp;CHF, postée sous 3 jours ouvrables.</p>
+                </div>
+              </fieldset>
+
+              <button class="bouton bouton--grand" type="submit">Ajouter au panier</button>
+
+              <div class="port">
+                <p><strong>Port pour la version imprimée&nbsp;:</strong> 2,50&nbsp;CHF par commande.</p>
+                <p><strong>Livraison offerte</strong> dès 40&nbsp;CHF d’achat.</p>
+                <p>La version numérique voyage sans port.</p>
+                <p class="demo">Valeurs de démonstration.</p>
+              </div>
+            </form>
+          </div>
+
+          <div class="fiche__detail">
+            <h2>Dans la pochette</h2>
+            <p>Vingt-quatre cartes pour associer une image à un mot simple et lire ses premières syllabes en jouant.</p>
+            <ul class="liste-coches">
+              <li>24 cartes illustrées, un mot par carte</li>
+              <li>Des mots de deux syllabes, écrits en gros caractères</li>
+              <li>Une règle du jeu en trois variantes</li>
+              <li>Un format de poche, facile à découper</li>
+            </ul>
+            <h2>Pour qui, pour quoi</h2>
+            <p>Pour les enfants de 5 à 7 ans qui entrent dans la lecture. À la maison ou en classe, seul, à deux ou en petit groupe.</p>
+          </div>
+
+        </div>
+      </div>
+      <div class="decoupe decoupe--vagues" aria-hidden="true"></div>
+    </section>
+
+    <!-- Articles suggérés -->
+    <section class="scene scene--rose" aria-labelledby="titre-suggestions">
+      <div class="largeur">
+        <div class="scene__tete">
+          <div>
+            <p class="pancarte">À l’affiche aussi</p>
+            <h2 id="titre-suggestions">À découvrir aussi</h2>
+          </div>
+          <a class="bouton bouton--papier" href="categorie.html">Voir tous les articles</a>
+        </div>
+
+        <ul class="articles articles--suggestions">
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-loto-syllabes.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h3 class="article__titre"><a href="produit.html">Loto des syllabes</a></h3>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span>2,00&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>5 à 7 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-alphabet-etiquettes.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h3 class="article__titre"><a href="produit.html">Alphabet en étiquettes</a></h3>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span><span class="prix__des">dès</span> 1,00&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>3 à 5 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-cartes-affirmations.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h3 class="article__titre"><a href="produit.html">Cartes d’affirmations</a></h3>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span><span class="prix__des">dès</span> 3,00&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>7 à 10 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Imprimé</li>
+            </ul>
+          </li>
+          <li class="article leve">
+            <div class="article__scene"><img src="img/scene-marque-pages.svg" alt="" width="240" height="180" loading="lazy"></div>
+            <h3 class="article__titre"><a href="produit.html">Marque-pages à colorier</a></h3>
+            <p class="prix"><span class="vh">Prix&nbsp;: </span>1,00&nbsp;CHF</p>
+            <ul class="etiquettes">
+              <li class="etiquette etiquette--age"><span class="vh">Âge&nbsp;: </span>5 à 7 ans</li>
+              <li class="etiquette etiquette--format"><span class="vh">Format&nbsp;: </span>Numérique</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="decoupe" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="largeur">
+      <div class="pied__int">
+        <div>
+          <p class="pied__enseigne">Les P’tits Futés</p>
+          <p>Petits articles éducatifs et ludiques, imaginés en Valais.</p>
+        </div>
+        <nav aria-label="Pied de page">
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="categorie.html">Tous les articles</a></li>
+            <li><a href="index.html#coulisses">Livraison</a></li>
+            <li><a href="#hors-maquette">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="hors-maquette" id="hors-maquette">
+          <h2>Hors maquette</h2>
+          <p>Cette préversion montre trois pages. Le panier, le paiement, le compte client, l’envoi du fichier numérique et le formulaire de contact ne sont pas actifs. La recherche et les filtres renvoient toujours la même liste. Articles, prix, délais et port sont des exemples.</p>
+        </div>
+      </div>
+      <p class="pied__fin">Préversion de maquette, piste A. Aucune donnée n’est enregistrée.</p>
+    </div>
+  </footer>
+</body>
+</html>

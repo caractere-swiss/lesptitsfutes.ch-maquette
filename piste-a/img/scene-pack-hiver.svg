@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180">
+  <defs>
+    <filter id="o" x="-30%" y="-30%" width="170%" height="170%">
+      <feDropShadow dx="3" dy="4" stdDeviation="0" flood-color="#2B2230" flood-opacity=".22"/>
+    </filter>
+  </defs>
+  <rect width="240" height="180" fill="#E9A7B8"/>
+  <circle cx="198" cy="36" r="18" fill="#FFF6D6" filter="url(#o)"/>
+  <path fill="#EBC0C8" d="M0 180V124C50 104 100 100 140 116S210 132 240 112V180Z"/>
+  <path fill="#FFF6D6" d="M0 180V150C60 136 120 156 170 148S220 140 240 144V180Z"/>
+  <g fill="#FFF6D6">
+    <circle cx="28" cy="38" r="3.5"/>
+    <circle cx="52" cy="76" r="3"/>
+    <circle cx="20" cy="100" r="3.5"/>
+    <circle cx="132" cy="28" r="3.5"/>
+    <circle cx="150" cy="62" r="3"/>
+    <circle cx="170" cy="88" r="3.5"/>
+    <circle cx="222" cy="84" r="3"/>
+    <circle cx="116" cy="84" r="3"/>
+  </g>
+  <rect x="80" y="138" width="12" height="18" fill="#2B2230"/>
+  <path fill="#8E3251" d="M86 84L130 142H42Z" filter="url(#o)"/>
+  <path fill="#B8456B" d="M86 58L122 110H50Z" filter="url(#o)"/>
+  <path fill="#8E3251" d="M86 34L114 78H58Z" filter="url(#o)"/>
+  <polygon transform="translate(74 12) scale(.4)" fill="#FFD23F" points="30,6 35.9,21.9 52.8,22.6 39.5,33.1 44.1,49.4 30,40 15.9,49.4 20.5,33.1 7.2,22.6 24.1,21.9"/>
+  <g filter="url(#o)">
+    <g transform="translate(188 114) rotate(7)">
+      <rect x="-32" y="-24" width="64" height="48" rx="4" fill="#FFD23F"/>
+    </g>
+  </g>
+  <g filter="url(#o)">
+    <g transform="translate(180 118) rotate(-5)">
+      <rect x="-32" y="-24" width="64" height="48" rx="4" fill="#FFF6D6"/>
+      <rect x="-32" y="-5" width="64" height="10" fill="#8E3251"/>
+      <rect x="-5" y="-24" width="10" height="48" fill="#8E3251"/>
+      <circle cx="0" cy="0" r="8" fill="#B8456B"/>
+    </g>
+  </g>
+</svg>
