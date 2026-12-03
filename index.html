@@ -10,22 +10,29 @@
 * { box-sizing: border-box; }
 body { margin:0; background:var(--fond); color:var(--texte); font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
 .preversion { background:var(--bandeau); color:var(--bandeau-texte); text-align:center; padding:.5rem 1rem; font-size:1rem; }
-main { max-width:40rem; margin:0 auto; padding:2rem 1rem 3rem; }
-h1 { font-size:1.75rem; line-height:1.25; margin:0 0 1rem; }
-ul { list-style:none; padding:0; margin:2rem 0 0; display:grid; gap:1rem; }
-a.carte { display:block; padding:1rem 1.25rem; min-height:44px; border:2px solid var(--texte); border-radius:12px; color:var(--texte); text-decoration:none; background:#fff; }
-a.carte:hover, a.carte:focus-visible { outline:3px solid var(--lien); outline-offset:2px; }
-a.carte strong { display:block; font-size:1.25rem; color:var(--lien); }
+main { max-width:64rem; margin:0 auto; padding:2rem 1rem 3rem; }
+.logo { text-align:center; margin:0 0 1.5rem; }
+.logo img { max-height:72px; width:auto; }
+.logo span { display:inline-block; font-size:1.75rem; font-weight:700; letter-spacing:.01em; }
+h1 { font-size:1.5rem; line-height:1.3; margin:0 0 .5rem; text-align:center; }
+.intro { text-align:center; margin:0 auto 2rem; max-width:40rem; }
+ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+a.carte { display:block; min-height:44px; border:2px solid var(--texte); border-radius:12px; overflow:hidden; background:#fff; color:var(--lien); text-decoration:none; }
+a.carte:hover, a.carte:focus-visible { outline:3px solid var(--lien); outline-offset:3px; }
+a.carte img { display:block; width:100%; height:auto; }
+a.carte strong { display:block; padding:.75rem 1rem; font-size:1.25rem; border-top:2px solid var(--texte); }
+@media (max-width:640px) { ul { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 <div class="preversion" role="note">Préversion : maquettes de démonstration, contenus et prix fictifs</div>
 <main>
-  <h1>Les P'tits Futés : deux propositions pour la page d'accueil</h1>
-  <p>Ouvre chaque proposition, parcours la page d'accueil, puis dis-nous laquelle te parle le plus. Les pages Articles et Fiche d'un article se visitent depuis l'accueil.</p>
+  <p class="logo"><span>Les P'tits Futés</span></p>
+  <h1>Deux propositions pour la page d'accueil</h1>
+  <p class="intro">Clique sur une proposition pour la parcourir, puis dis-nous laquelle te parle le plus.</p>
   <ul>
-    <li><a class="carte" href="piste-a/index.html"><strong>Proposition A</strong>Un petit théâtre de papier, jaune et rose, tout en découpes.</a></li>
-    <li><a class="carte" href="piste-b/index.html"><strong>Proposition B</strong>Une étagère de mercerie, rose pâle, avec des casiers et des tiroirs bien rangés.</a></li>
+    <li><a class="carte" href="piste-a/index.html"><img src="img/apercu-a.jpg" width="900" height="562" alt="Aperçu de la proposition A, page d'accueil"><strong>Proposition A</strong></a></li>
+    <li><a class="carte" href="piste-b/index.html"><img src="img/apercu-b.jpg" width="900" height="562" alt="Aperçu de la proposition B, page d'accueil"><strong>Proposition B</strong></a></li>
   </ul>
 </main>
 </body>
